@@ -107,6 +107,9 @@ export default {
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/images/apple-touch-icon.png' },
         { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/images/favicon-32x32.png' },
         { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/images/favicon-16x16.png' },
+        // Google Search only renders favicons >= 48x48 (and prefers multiples of 48);
+        // favicon.ico is 32x32, so expose the 192x192 PNG as an icon candidate too.
+        { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/images/icon-192x192.png' },
         // PWA Manifest
         { rel: 'manifest', href: '/manifest.json' },
         // Preconnect for Performance
@@ -129,7 +132,7 @@ export default {
             alternateName: 'Oční Petřiny s.r.o.',
             legalName: 'Oční Petřiny s.r.o.',
             url: 'https://www.ocnipetriny.cz',
-            logo: 'https://www.ocnipetriny.cz/logo.png',
+            logo: 'https://www.ocnipetriny.cz/images/logo.png',
             image: 'https://www.ocnipetriny.cz/images/preview.png',
             description: 'Moderní oční ordinace v Praze 6 Petřiny specializující se na komplexní oftalmologickou péči, diagnostiku očních onemocnění s moderními technologiemi OCT, perimetr, pachymetr. Poskytujeme komplexní zákroky, preventivní prohlídky a péči o váš zrak s lidským přístupem.',
             slogan: 'Moderní péče o váš zrak s lidským přístupem',
