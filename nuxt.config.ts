@@ -4,6 +4,10 @@ export default {
   devtools: { enabled: true },
   modules: ['@nuxtjs/tailwindcss', 'nuxt-og-image', '@nuxtjs/seo'],
 
+  tailwindcss: {
+    cssPath: '~/assets/css/tailwind.css'
+  },
+
   // OG Image configuration
   ogImage: {
     defaults: {
@@ -13,10 +17,10 @@ export default {
       component: 'OgImageTemplate'
     },
     fonts: [
-      { name: 'Inter', weight: 400, subsets: ['latin-ext'] },
-      { name: 'Inter', weight: 500, subsets: ['latin-ext'] },
-      { name: 'Inter', weight: 600, subsets: ['latin-ext'] },
-      { name: 'Inter', weight: 700, subsets: ['latin-ext'] }
+      { name: 'Lexend', weight: 300, subsets: ['latin-ext'] },
+      { name: 'Lexend', weight: 400, subsets: ['latin-ext'] },
+      { name: 'Lexend', weight: 600, subsets: ['latin-ext'] },
+      { name: 'Lexend', weight: 700, subsets: ['latin-ext'] }
     ]
   },
 
@@ -61,7 +65,7 @@ export default {
         { name: 'apple-mobile-web-app-title', content: 'Oční Petřiny' },
         { name: 'application-name', content: 'Oční Petřiny' },
         { name: 'msapplication-TileColor', content: '#60AA06' },
-        { name: 'theme-color', content: '#60AA06' },
+        { name: 'theme-color', content: '#F7FAF4' },
         // Security
         { 'http-equiv': 'X-UA-Compatible', content: 'IE=edge' },
         { name: 'referrer', content: 'strict-origin-when-cross-origin' },
@@ -115,8 +119,8 @@ export default {
         // Preconnect for Performance
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: 'anonymous' },
-        { rel: 'preload', as: 'style', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap&subset=latin-ext' },
-        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap&subset=latin-ext' },
+        { rel: 'preload', as: 'style', href: 'https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap&subset=latin-ext' },
+        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap&subset=latin-ext' },
         { rel: 'preconnect', href: 'https://maps.google.com' },
         { rel: 'dns-prefetch', href: 'https://maps.googleapis.com' }
       ],
