@@ -338,8 +338,16 @@
             margin-bottom:.75rem; letter-spacing:-.018em }
   .ftr li, .ftr p { font-size:.9375rem; color:var(--muted); font-weight:300; line-height:1.9 }
   .ftr a:hover { color:var(--b700) }
+  /* Mobile is a single column, so it is centred; the 3-column layout at 700px
+     resets all four of these. .brand carries margin-right:auto from the nav,
+     which would hold it left inside an otherwise centred column, and the
+     description has an inline max-width that needs auto margins to centre. */
+  .ftr-grid { text-align:center }
+  .ftr .brand { justify-content:center; margin-right:0 }
+  .ftr p { margin-inline:auto }
   .ftr-legal { margin-top:2.25rem; padding-top:1.25rem; border-top:1px solid var(--border);
-               display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; justify-content:space-between;
+               display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; justify-content:center;
+               text-align:center;
                font-size:.8125rem; color:var(--muted) }
   .ftr-legal a { color:var(--b700); font-weight:500 }
 }
@@ -358,7 +366,10 @@
 /* responsive steps */
 @media (min-width:520px) { .hero-cta .btn { flex:0 0 auto } }
 @media (min-width:700px) {
-  .ftr-grid { grid-template-columns:1.5fr 1fr 1fr }
+  .ftr-grid { grid-template-columns:1.5fr 1fr 1fr; text-align:left }
+  .ftr .brand { justify-content:flex-start }
+  .ftr p { margin-inline:0 }
+  .ftr-legal { justify-content:space-between; text-align:left }
 }
 @media (min-width:760px) {
   .facts { grid-template-columns:repeat(3,1fr); margin-top:1rem }
