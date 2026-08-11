@@ -2,7 +2,6 @@
 import { Spring, Tracker, rubber } from '~/utils/spring'
 
 const SECTIONS = [
-  { id: 'hodiny', label: 'Hodiny', note: 'Po–Pá' },
   { id: 'tym', label: 'Tým', note: '3 lidé' },
   { id: 'zakroky', label: 'Zákroky', note: '6 oblastí' },
   { id: 'technologie', label: 'Technologie', note: '4 přístroje' },
@@ -189,10 +188,10 @@ onBeforeUnmount(() => { for (const fn of cleanup) fn(); cleanup = [] })
       <div class="grip" />
       <div class="flex items-center justify-between h-10 px-1">
         <span class="tiny">Nabídka</span>
-        <button v-press class="burger" aria-label="Zavřít" @click="close">
-          <span style="transform:translateY(3px) rotate(45deg)" />
-          <span style="opacity:0" />
-          <span style="transform:translateY(-3px) rotate(-45deg)" />
+        <!-- burger--x, not hand-typed inline transforms: the offset has to stay
+             tied to the bar height and gap or the arms stop meeting -->
+        <button v-press class="burger burger--x" aria-label="Zavřít" @click="close">
+          <span /><span /><span />
         </button>
       </div>
       <nav class="mt-2" aria-label="Nabídka sekcí">

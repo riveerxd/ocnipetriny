@@ -171,15 +171,30 @@
               background:var(--b50); opacity:0; pointer-events:none; z-index:0;
               will-change:transform,width }
 
-  .burger { display:grid; place-items:center; width:2.75rem; height:2.75rem; flex:0 0 auto;
+  /* flex column with an explicit gap, NOT grid.
+     `display:grid` on a fixed-height button gives three auto rows that
+     `align-content:normal` stretches to fill it, so `place-items:center` put the
+     bars ~15.5px apart while the X transform below assumes 6px — the arms never
+     met. The gap makes the spacing deterministic: bar centres are
+     1.5px (height) + 4.5px (gap) = --burger-gap apart, which is exactly what the
+     translate uses. Change one and the other follows. */
+  .burger { --burger-gap:4.5px; --burger-bar:1.5px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center;
+            gap:var(--burger-gap);
+            width:2.75rem; height:2.75rem; flex:0 0 auto;
             border:1px solid var(--border-2); border-radius:99px; background:var(--card);
             cursor:pointer; will-change:transform }
-  .burger span { display:block; width:1.05rem; height:1.5px; background:var(--fg); border-radius:2px;
+  .burger span { display:block; width:1.05rem; height:var(--burger-bar); background:var(--fg);
+                 border-radius:2px;
                  transition:transform .34s cubic-bezier(.22,1,.36,1), opacity .18s ease }
-  .burger span + span { margin-top:4.5px }
-  .burger[aria-expanded="true"] span:nth-child(1) { transform:translateY(6px) rotate(45deg) }
-  .burger[aria-expanded="true"] span:nth-child(2) { opacity:0 }
-  .burger[aria-expanded="true"] span:nth-child(3) { transform:translateY(-6px) rotate(-45deg) }
+  .burger[aria-expanded="true"] span:nth-child(1),
+  .burger--x span:nth-child(1) {
+    transform:translateY(calc(var(--burger-bar) + var(--burger-gap))) rotate(45deg) }
+  .burger[aria-expanded="true"] span:nth-child(2),
+  .burger--x span:nth-child(2) { opacity:0 }
+  .burger[aria-expanded="true"] span:nth-child(3),
+  .burger--x span:nth-child(3) {
+    transform:translateY(calc(-1 * (var(--burger-bar) + var(--burger-gap)))) rotate(-45deg) }
 
   .scrim { position:fixed; inset:0; z-index:98; background:rgba(16,21,16,.3);
            opacity:0; pointer-events:none; transition:opacity .34s ease }
