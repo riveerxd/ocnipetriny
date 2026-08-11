@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { openingStatus, type Status } from '~/utils/hours'
+import { HOURS_CONFIRMED, openingStatus, type Status } from '~/utils/hours'
 
 /**
  * Answers the three questions a patient actually arrives with: are you
@@ -22,7 +22,17 @@ onBeforeUnmount(() => { if (timer) window.clearInterval(timer) })
 
 <template>
   <div v-reveal="{ immediate: true, index: 4 }" class="panel facts">
-    <div class="fact" :data-state="status.text ? status.state : null">
+    <!-- With the schedule unconfirmed there is nothing honest to compute, so the
+         cell stops being a status readout and becomes the action instead. -->
+    <a v-if="!HOURS_CONFIRMED" v-press="0.99" class="fact" href="tel:+420734554553">
+      <IconPhone :size="19" />
+      <span>
+        <span class="k">Ordinační hodiny</span>
+        <span class="v">Ověřte telefonicky</span>
+      </span>
+    </a>
+
+    <div v-else class="fact" :data-state="status.text ? status.state : null">
       <span class="dot" />
       <span>
         <span class="k">Právě teď</span>

@@ -36,6 +36,6 @@ onMounted(() => {
       <IconPhone :size="16" />
       Zavolat
     </a>
-    <a v-press class="btn btn--ghost" href="#hodiny">Hodiny</a>
+    <a v-press class="btn btn--ghost" href="#kontakt">Kontakt</a>
   </div>
 </template>

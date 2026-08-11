@@ -162,50 +162,13 @@ export default {
               latitude: 50.0969,
               longitude: 14.3197
             },
-            openingHoursSpecification: [
-              {
-                '@type': 'OpeningHoursSpecification',
-                dayOfWeek: ['Monday', 'Tuesday'],
-                opens: '08:00',
-                closes: '11:30'
-              },
-              {
-                '@type': 'OpeningHoursSpecification',
-                dayOfWeek: ['Monday', 'Tuesday'],
-                opens: '12:30',
-                closes: '17:00'
-              },
-              {
-                '@type': 'OpeningHoursSpecification',
-                dayOfWeek: 'Wednesday',
-                opens: '08:00',
-                closes: '11:30'
-              },
-              {
-                '@type': 'OpeningHoursSpecification',
-                dayOfWeek: 'Wednesday',
-                opens: '12:30',
-                closes: '14:00'
-              },
-              {
-                '@type': 'OpeningHoursSpecification',
-                dayOfWeek: 'Thursday',
-                opens: '08:00',
-                closes: '11:30'
-              },
-              {
-                '@type': 'OpeningHoursSpecification',
-                dayOfWeek: 'Thursday',
-                opens: '12:30',
-                closes: '14:00'
-              },
-              {
-                '@type': 'OpeningHoursSpecification',
-                dayOfWeek: 'Friday',
-                opens: '08:00',
-                closes: '12:00'
-              }
-            ],
+            // Opening hours are deliberately NOT published here. They are
+            // hidden on the page until the schedule is confirmed, and this is
+            // what feeds Google's knowledge panel and local pack - leaving it
+            // in would publish hours the site itself declines to state.
+            // Restore alongside HOURS_CONFIRMED in app/utils/hours.ts, and note
+            // the old block was wrong anyway: it grouped Monday and Tuesday
+            // together closing at 17:00, but Tuesday closes at 16:00.
             medicalSpecialty: ['Ophthalmology'],
             employee: [
               {
@@ -382,7 +345,11 @@ export default {
                 name: 'Jaká je ordinační doba?',
                 acceptedAnswer: {
                   '@type': 'Answer',
-                  text: 'Ordinujeme Po-Út od 8:00 do 11:30 a od 12:30 do 17:00, St-Čt od 7:30 do 11:30 a od 12:30 do 14:00, Pá od 7:30 do 12:00. Objednání na tel.: +420 734 554 553 nebo email: sestra@ocnipetriny.cz'
+                  // No times here while the schedule is unconfirmed. This answer
+                  // used to state a third, different set of hours again: St-Ct
+                  // and Pa from 7:30, where both the page and the removed
+                  // openingHoursSpecification said 8:00.
+                  text: 'Ordinujeme v pracovní dny. Aktuální ordinační dobu vám potvrdíme telefonicky na +420 734 554 553 nebo e-mailem na sestra@ocnipetriny.cz.'
                 }
               },
               {

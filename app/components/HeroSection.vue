@@ -94,8 +94,8 @@ onMounted(() => {
             <IconPhone />
             Objednat se
           </a>
-          <a v-press class="btn btn--ghost" href="#hodiny">
-            Ordinační hodiny
+          <a v-press class="btn btn--ghost" href="#kontakt">
+            Kde nás najdete
             <IconGlyph name="arrow" :size="17" />
           </a>
         </div>

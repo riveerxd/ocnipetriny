@@ -15,7 +15,10 @@ defineOgImage({
   <div>
     <span id="top" />
     <HeroSection />
-    <OpeningHoursSection />
+    <!-- Hours are hidden until the schedule is confirmed. Re-enabling is this
+         line plus HOURS_CONFIRMED in app/utils/hours.ts, and the nav/dock/hero
+         links back to #hodiny. -->
+    <!-- <OpeningHoursSection /> -->
     <TeamSection />
     <ProceduresSection />
     <TechnologySection />

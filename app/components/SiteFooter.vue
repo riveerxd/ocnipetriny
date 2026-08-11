@@ -32,7 +32,6 @@ const year = new Date().getFullYear()
           <ul>
             <li><a href="tel:+420734554553">+420 734 554 553</a></li>
             <li><a href="mailto:sestra@ocnipetriny.cz">sestra@ocnipetriny.cz</a></li>
-            <li><a href="#hodiny">Ordinační hodiny</a></li>
             <li><a href="#cenik">Ceník</a></li>
           </ul>
         </div>

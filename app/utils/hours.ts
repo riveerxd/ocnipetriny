@@ -6,7 +6,7 @@
  * that might be wrong. (The hours were hidden entirely before this
  * redesign; commit 1b198cb.)
 */
-export const HOURS_CONFIRMED = true
+export const HOURS_CONFIRMED = false
 
 export const DAY_CS = ['Neděle', 'Pondělí', 'Úterý', 'Středa', 'Čtvrtek', 'Pátek', 'Sobota'] as const
 
