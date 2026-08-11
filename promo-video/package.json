@@ -1,0 +1,33 @@
+{
+  "name": "ocnipetriny-promo-video",
+  "version": "1.0.0",
+  "description": "The Oční Petřiny promo video, built with Remotion",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio",
+    "music": "python3 scripts/music.py",
+    "mix": "node scripts/mix.mjs",
+    "audio": "npm run music && npm run mix",
+    "render": "npm run render:silent && npm run audio",
+    "render:hero": "remotion render OcniGlasses ../docs/video/ocnipetriny-glasses.mp4 --muted",
+    "still": "remotion still OcniPromo ../docs/video/ocnipetriny-promo-poster.png --frame=760",
+    "lint": "tsc",
+    "render:silent": "remotion render OcniPromo ../docs/video/ocnipetriny-promo-silent.mp4 --muted"
+  },
+  "dependencies": {
+    "@fontsource-variable/lexend": "5.2.5",
+    "@remotion/cli": "4.0.448",
+    "@remotion/transitions": "4.0.448",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.448"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "@types/web": "0.0.166",
+    "typescript": "5.9.3"
+  },
+  "sideEffects": [
+    "*.css"
+  ]
+}

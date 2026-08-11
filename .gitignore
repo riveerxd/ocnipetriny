@@ -48,3 +48,6 @@ Thumbs.db
 # Build artifacts
 *.tsbuildinfo
 
+
+# promo-video render intermediate
+docs/video/*-silent.mp4
