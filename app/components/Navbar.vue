@@ -195,9 +195,18 @@ onBeforeUnmount(() => { for (const fn of cleanup) fn(); cleanup = [] })
         </button>
       </div>
       <nav class="mt-2" aria-label="Nabídka sekcí">
-        <a v-for="s in SECTIONS" :key="s.id" :href="`#${s.id}`" @click="close">
+        <a
+          v-for="s in SECTIONS"
+          :key="s.id"
+          v-press="0.975"
+          :href="`#${s.id}`"
+          @click="close"
+        >
           <span>{{ s.label }}</span>
-          <span class="tiny">{{ s.note }}</span>
+          <span class="meta">
+            <span class="tiny">{{ s.note }}</span>
+            <IconGlyph name="chevR" :size="16" />
+          </span>
         </a>
       </nav>
     </aside>

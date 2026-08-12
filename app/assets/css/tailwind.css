@@ -206,13 +206,32 @@
     border:1px solid rgba(255,255,255,.8); box-shadow:var(--sh-4);
     padding:.75rem 1rem 1.25rem; visibility:hidden;
     will-change:transform,opacity; touch-action:none;
+    /* REQUIRED. .nav is pointer-events:none so the fixed header does not block
+       the page, and .nav-in re-enables itself — but the sheet is a child of .nav
+       too. Without this it renders on top (z-index 99) yet is transparent to
+       pointers, so every tap falls through to .scrim (z-index 98) and closes the
+       menu instead of following the link. Also what makes drag-to-dismiss and
+       the X button work at all. */
+    pointer-events:auto;
   }
   .sheet[data-on] { visibility:visible }
   .sheet .grip { width:2.5rem; height:.25rem; border-radius:99px; background:var(--border-2);
                  margin:0 auto .5rem }
-  .sheet nav a { display:flex; align-items:center; justify-content:space-between;
-                 padding:.9rem 1rem; border-radius:var(--r-lg); font-size:1.0625rem; font-weight:500 }
-  .sheet nav a:active { background:var(--b50) }
+  /* Each item is a real surface, so it reads as a tap target rather than as a
+     line of text. Stacked with a gap instead of hairline-divided: a divided list
+     says "these are rows of one thing", a gap says "these are separate buttons". */
+  .sheet nav { display:flex; flex-direction:column; gap:.5rem }
+  .sheet nav a { display:flex; align-items:center; justify-content:space-between; gap:1rem;
+                 min-height:3.5rem; padding:.85rem 1.15rem;
+                 background:var(--card); border:1px solid var(--border);
+                 border-radius:1.125rem;
+                 font-size:1.0625rem; font-weight:500; color:var(--fg);
+                 box-shadow:var(--sh-1);
+                 transition:background .2s ease, border-color .2s ease;
+                 will-change:transform }
+  .sheet nav a:active { background:var(--b50); border-color:var(--b300) }
+  .sheet nav a .meta { display:flex; align-items:center; gap:.6rem; flex:0 0 auto }
+  .sheet nav a .g { color:var(--b600) }
 
   .dock {
     position:fixed; inset:auto .75rem .75rem; z-index:95; display:flex; gap:.6rem; padding:.6rem;
