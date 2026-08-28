@@ -14,11 +14,13 @@ const links = ref<HTMLElement>()
 const pill = ref<HTMLElement>()
 const sheet = ref<HTMLElement>()
 const scrim = ref<HTMLElement>()
+const closeBtn = ref<HTMLButtonElement>()
+const burgerBtn = ref<HTMLButtonElement>()
 const open = ref(false)
 const current = ref('')
 
 let cleanup: (() => void)[] = []
-let setSheet: (v: boolean) => void = () => {}
+let setSheet: (v: boolean, restoreFocus?: boolean) => void = () => {}
 
 onMounted(() => {
   /* header material once content is behind it */
@@ -86,7 +88,10 @@ onMounted(() => {
     }
     y.onChange = draw; o.onChange = draw
 
-    setSheet = (v: boolean) => {
+    /* `restoreFocus` is for dismissals that go nowhere (Escape, the X, the
+       scrim). A tap on a section link must NOT pull focus back to the burger,
+       because focus belongs with the anchor the visitor just followed. */
+    setSheet = (v: boolean, restoreFocus = false) => {
       open.value = v
       if (v) {
         sh.setAttribute('data-on', '')
@@ -94,10 +99,12 @@ onMounted(() => {
         y.set(-h); o.set(0)
         y.tune({ bounce: 0.14, response: 0.46 })
         y.to(0); o.to(1)
+        closeBtn.value?.focus({ preventScroll: true })
       } else {
         y.tune({ bounce: 0, response: 0.34 })
         y.to(-(h || sh.offsetHeight + 24)); o.to(0)
         window.setTimeout(() => { if (!open.value) sh.removeAttribute('data-on') }, 400)
+        if (restoreFocus) burgerBtn.value?.focus({ preventScroll: true })
       }
     }
 
@@ -134,13 +141,14 @@ onMounted(() => {
     sh.addEventListener('pointercancel', rel)
   }
 
-  const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && open.value) setSheet(false) }
+  const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && open.value) setSheet(false, true) }
   window.addEventListener('keydown', onKey)
   cleanup.push(() => window.removeEventListener('keydown', onKey))
 })
 
-const toggle = () => setSheet(!open.value)
+const toggle = () => setSheet(!open.value, open.value)
 const close = () => setSheet(false)
+const dismiss = () => setSheet(false, true)
 
 onBeforeUnmount(() => { for (const fn of cleanup) fn(); cleanup = [] })
 </script>
@@ -170,6 +178,7 @@ onBeforeUnmount(() => { for (const fn of cleanup) fn(); cleanup = [] })
         </a>
 
         <button
+          ref="burgerBtn"
           v-press
           class="burger"
           :aria-expanded="open"
@@ -182,7 +191,7 @@ onBeforeUnmount(() => { for (const fn of cleanup) fn(); cleanup = [] })
       </div>
     </div>
 
-    <div ref="scrim" class="scrim" :data-on="open ? '' : null" @click="close" />
+    <div ref="scrim" class="scrim" :data-on="open ? '' : null" @click="dismiss" />
 
     <aside id="site-sheet" ref="sheet" class="sheet" aria-label="Nabídka">
       <div class="grip" />
@@ -190,7 +199,7 @@ onBeforeUnmount(() => { for (const fn of cleanup) fn(); cleanup = [] })
         <span class="tiny">Nabídka</span>
         <!-- burger--x, not hand-typed inline transforms: the offset has to stay
              tied to the bar height and gap or the arms stop meeting -->
-        <button v-press class="burger burger--x" aria-label="Zavřít" @click="close">
+        <button ref="closeBtn" v-press class="burger burger--x" aria-label="Zavřít" @click="dismiss">
           <span /><span /><span />
         </button>
       </div>

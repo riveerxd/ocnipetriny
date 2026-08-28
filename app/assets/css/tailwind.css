@@ -60,7 +60,9 @@
     overflow-x:hidden;
   }
   h1,h2,h3,h4 { font-weight:600; letter-spacing:-.028em; line-height:1.12 }
-  :focus-visible { outline:2.5px solid var(--b600); outline-offset:3px; border-radius:8px }
+  /* b600 measures 3.5:1 against the page background, under the 4.5:1 a focus
+     ring has to hold. b700 is the text-grade token. */
+  :focus-visible { outline:2.5px solid var(--b700); outline-offset:3px; border-radius:8px }
 }
 
 @layer components {
@@ -111,6 +113,7 @@
     transition:background .22s ease, box-shadow .28s ease, border-color .22s ease;
     will-change:transform;
   }
+  .btn > svg { flex:0 0 auto }
   .btn:hover { background:var(--b500); box-shadow:var(--sh-2) }
   .btn--ghost { --bg-:var(--card); --fg-:var(--fg); --bd-:var(--border-2) }
   .btn--ghost:hover { --bg-:var(--card); --bd-:var(--b400); box-shadow:var(--sh-2) }
@@ -127,6 +130,8 @@
   .panel--ink { background:var(--b700); border-color:var(--b700); color:#fff }
   .panel--ink .h3 { color:#fff }
   .panel--ink p { color:rgba(255,255,255,.84); font-weight:300 }
+  /* a green ring on the green panel is not a ring */
+  .panel--ink :focus-visible { outline-color:#fff }
   .panel--warn { background:var(--warn-bg); border-color:#EFE2C8 }
 
   /* rows: the repeat unit. hairlines, never nested boxes. */
@@ -151,7 +156,7 @@
     backdrop-filter:blur(24px) saturate(170%);
     -webkit-backdrop-filter:blur(24px) saturate(170%);
     border:1px solid rgba(255,255,255,.7); box-shadow:var(--sh-1);
-    transition:box-shadow .4s ease, background .4s ease;
+    transition:box-shadow .28s ease, background .28s ease;
   }
   .nav[data-stuck] .nav-in { background:rgba(255,255,255,.88); box-shadow:var(--sh-3) }
 
@@ -186,7 +191,7 @@
             cursor:pointer; will-change:transform }
   .burger span { display:block; width:1.05rem; height:var(--burger-bar); background:var(--fg);
                  border-radius:2px;
-                 transition:transform .34s cubic-bezier(.22,1,.36,1), opacity .18s ease }
+                 transition:transform .26s cubic-bezier(.22,1,.36,1), opacity .18s ease }
   .burger[aria-expanded="true"] span:nth-child(1),
   .burger--x span:nth-child(1) {
     transform:translateY(calc(var(--burger-bar) + var(--burger-gap))) rotate(45deg) }
@@ -196,9 +201,12 @@
   .burger--x span:nth-child(3) {
     transform:translateY(calc(-1 * (var(--burger-bar) + var(--burger-gap)))) rotate(-45deg) }
 
+  /* Entrance decelerates, exit accelerates away, and neither outlasts the
+     sheet spring it sits behind. */
   .scrim { position:fixed; inset:0; z-index:98; background:rgba(16,21,16,.3);
-           opacity:0; pointer-events:none; transition:opacity .34s ease }
-  .scrim[data-on] { opacity:1; pointer-events:auto }
+           opacity:0; pointer-events:none; transition:opacity .18s cubic-bezier(.7,0,.84,0) }
+  .scrim[data-on] { opacity:1; pointer-events:auto;
+                    transition:opacity .24s cubic-bezier(.16,1,.3,1) }
   .sheet {
     position:fixed; z-index:99; left:.75rem; right:.75rem; top:.75rem;
     border-radius:var(--r-xl); background:rgba(255,255,255,.94);
@@ -230,6 +238,7 @@
                  transition:background .2s ease, border-color .2s ease;
                  will-change:transform }
   .sheet nav a:active { background:var(--b50); border-color:var(--b300) }
+  .sheet nav a > span:first-child { min-width:0 }
   .sheet nav a .meta { display:flex; align-items:center; gap:.6rem; flex:0 0 auto }
   .sheet nav a .g { color:var(--b600) }
 
@@ -260,8 +269,9 @@
   .hero-art { position:relative; min-height:17rem; display:grid; place-items:center;
               background:var(--b50); overflow:hidden; padding:1.5rem }
   .art { position:relative; width:100%; max-width:24rem; margin-inline:auto }
+  /* full strength, not .7: faded b700 on b50 lands at 3.2:1 and this is 12px */
   .art-cap { position:absolute; left:0; right:0; bottom:-1.9rem; text-align:center;
-             font-size:.75rem; color:var(--b700); opacity:.7; font-weight:400 }
+             font-size:.75rem; color:var(--b700); font-weight:400 }
 
   /* the glasses */
   .specs .field { font-size:12px; font-weight:700 }
@@ -273,10 +283,14 @@
   .facts { margin-top:.75rem; display:grid; grid-template-columns:1fr }
   .fact { display:flex; align-items:center; gap:.85rem; padding:1.05rem 1.25rem;
           border-top:1px solid var(--border) }
+  .fact > svg { flex:0 0 auto }
+  .fact > span { min-width:0 }
   .fact:first-child { border-top:0 }
   .fact .k { font-size:.75rem; color:var(--muted); font-weight:400 }
+  /* the open/closed line recomputes every minute and the other two cells are
+     a phone number and a street number, so lock the digit widths */
   .fact .v { font-size:1.0625rem; font-weight:600; letter-spacing:-.022em;
-             margin-top:.05rem; display:block }
+             margin-top:.05rem; display:block; font-variant-numeric:tabular-nums }
   .fact .v.on { color:var(--b700) }
   .fact .v.pause { color:var(--warn) }
   .fact .dot { width:.5rem; height:.5rem; border-radius:50%; background:var(--muted); flex:0 0 auto }
@@ -298,6 +312,7 @@
 
   /* team */
   .docs > li { display:flex; gap:1.125rem; align-items:flex-start }
+  .docs > li > div { min-width:0 }
   .mono { width:3.25rem; height:3.25rem; flex:0 0 auto; border-radius:50%;
           display:grid; place-items:center; background:var(--b600); color:#fff;
           font-weight:600; font-size:1rem; letter-spacing:-.01em }
@@ -308,6 +323,7 @@
   .plist > li { display:flex; gap:1rem; align-items:flex-start;
                 padding-block:1.125rem; border-top:1px solid var(--border) }
   .plist > li:first-child { border-top:0; padding-top:0 }
+  .plist > li > div { min-width:0 }
 
   /* carousel */
   .track-mask { overflow:hidden; border-radius:var(--r-lg);
@@ -328,19 +344,24 @@
            color:var(--fg); will-change:transform;
            transition:border-color .25s ease, color .25s ease, opacity .25s ease }
   .arrow:hover { border-color:var(--b400); color:var(--b700) }
-  .arrow[disabled] { opacity:.32; cursor:default }
+  /* aria-disabled, not [disabled]: the arrows keep their tab stop, so keyboard
+     focus is not dropped the moment the carousel reaches an end. .45 is the
+     lowest opacity that still holds 3:1 on white. */
+  .arrow[aria-disabled="true"] { opacity:.45; cursor:default }
+  .arrow[aria-disabled="true"]:hover { border-color:var(--border-2); color:var(--fg) }
 
   /* prices */
   .prow { display:flex; align-items:baseline; gap:1rem; justify-content:space-between }
-  .prow .n { font-size:.9688rem; letter-spacing:-.01em }
+  .prow .n { font-size:.9688rem; letter-spacing:-.01em; min-width:0 }
   .prow .n small { display:block; font-size:.8125rem; color:var(--muted);
                    font-weight:300; margin-top:.15rem }
   .prow .p { font-size:1.0625rem; font-weight:600; letter-spacing:-.025em; color:var(--b700);
-             font-variant-numeric:tabular-nums; white-space:nowrap }
+             font-variant-numeric:tabular-nums; white-space:nowrap; flex:0 0 auto }
   .prow .p .u { font-weight:400; font-size:.85em; color:var(--muted); margin-left:.2em }
 
   /* contact */
   .trans > li { display:flex; align-items:flex-start; gap:1rem }
+  .trans > li > div { min-width:0 }
   /* The map is a panel with an iframe in it, so the iframe has to be the thing
      that stretches — height:100% on the container alone leaves the frame at its
      default 150px. b50 shows through while Google is still loading, which reads
@@ -357,6 +378,12 @@
             margin-bottom:.75rem; letter-spacing:-.018em }
   .ftr li, .ftr p { font-size:.9375rem; color:var(--muted); font-weight:300; line-height:1.9 }
   .ftr a:hover { color:var(--b700) }
+  /* Phone, e-mail and the price jump are tap targets, and a 15px line box is
+     28px tall. The legal line has no vertical neighbour, so it can grow its hit
+     area with a pseudo-element instead of real height. */
+  .ftr li a { display:inline-flex; align-items:center; min-height:2.75rem }
+  .ftr-legal a { position:relative }
+  .ftr-legal a::after { content:""; position:absolute; inset:-.7rem -.5rem }
   /* Mobile is a single column, so it is centred; the 3-column layout at 700px
      resets all four of these. .brand carries margin-right:auto from the nav,
      which would hold it left inside an otherwise centred column, and the

@@ -178,10 +178,10 @@ onMounted(() => {
       <div v-reveal class="carou-bar">
         <div class="rail"><i ref="rail" /></div>
         <div class="flex gap-2">
-          <button v-press class="arrow" :disabled="atStart" aria-label="Předchozí" @click="step(-1)">
+          <button v-press class="arrow" :aria-disabled="atStart" aria-label="Předchozí" @click="step(-1)">
             <IconGlyph name="chevL" :size="17" />
           </button>
-          <button v-press class="arrow" :disabled="atEnd" aria-label="Další" @click="step(1)">
+          <button v-press class="arrow" :aria-disabled="atEnd" aria-label="Další" @click="step(1)">
             <IconGlyph name="chevR" :size="17" />
           </button>
         </div>
