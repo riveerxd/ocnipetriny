@@ -250,6 +250,11 @@
   }
   .dock .btn { flex:1; height:3rem }
 
+  /* christmas popup */
+  .holiday-pop { position:fixed; z-index:94; top:5.5rem; left:.75rem; right:.75rem;
+                 padding:1.125rem 1.25rem; border-color:var(--b300); box-shadow:var(--sh-4) }
+  @media (min-width:640px) { .holiday-pop { left:auto; right:var(--gutter); width:20rem } }
+
   /* hero */
   .hero { padding-top:6.5rem; padding-bottom:1rem }
   .hero-card {

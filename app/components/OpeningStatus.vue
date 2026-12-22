@@ -9,6 +9,7 @@ import { HOURS_CONFIRMED, openingStatus, type Status } from '~/utils/hours'
  * Computed on the client only: the page is prerendered, so a server-rendered
  * "Otevřeno" would be frozen at build time and wrong for most visitors.
 */
+const { holidayActive } = useHolidayClosure()
 const status = ref<Status>({ state: 'closed', text: '' })
 
 let timer: number | undefined
@@ -22,9 +23,17 @@ onBeforeUnmount(() => { if (timer) window.clearInterval(timer) })
 
 <template>
   <div v-reveal="{ immediate: true, index: 4 }" class="panel facts">
+    <div v-if="holidayActive" class="fact" data-state="pause">
+      <span class="dot" />
+      <span>
+        <span class="k">Ordinační hodiny o Vánocích</span>
+        <span class="v pause">{{ HOLIDAY_FROM }} až {{ HOLIDAY_TO }} zavřeno</span>
+      </span>
+    </div>
+
     <!-- With the schedule unconfirmed there is nothing honest to compute, so the
          cell stops being a status readout and becomes the action instead. -->
-    <a v-if="!HOURS_CONFIRMED" v-press="0.99" class="fact" href="tel:+420734554553">
+    <a v-else-if="!HOURS_CONFIRMED" v-press="0.99" class="fact" href="tel:+420734554553">
       <IconPhone :size="19" />
       <span>
         <span class="k">Ordinační hodiny</span>

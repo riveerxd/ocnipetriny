@@ -6,6 +6,7 @@
     <div class="amb" aria-hidden="true"><i /><i /><i /></div>
 
     <Navbar />
+    <HolidayPopup />
 
     <div class="relative z-[1]">
       <main id="main">
